@@ -100,7 +100,7 @@
 
 未做（v2 计划内，尚未实现）：观点时间线（同一话题立场随时间变化）、我的收藏（登录用户收藏夹按话题聚类成对照）。
 
-已完成提报材料：在线演示站 https://caiminqian.github.io/guanlan-zhihu-hackathon/ （静态快照，9 个话题）、开源仓库 https://github.com/caiminqian/guanlan-zhihu-hackathon 、演示视频（2 分 22 秒，含新话题现场生成的真实操作录像）。
+已完成提报材料：在线演示站 https://caiminqian.github.io/guanlan-zhihu-hackathon/ （静态快照，9 个话题）、开源仓库 https://github.com/caiminqian/guanlan-zhihu-hackathon 、演示视频（2 分 22 秒，含新话题现场生成的真实操作录像；已发布于 YouTube：https://youtu.be/8i-C1bv4VmQ ）。
 
 ## 10. 赛程与提报（已核实）
 
