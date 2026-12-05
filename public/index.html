@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa">
+<title>观澜 · 知乎话题观点对照</title>
+<meta name="description" content="观澜：把一个知乎热榜话题拆成正反两方，3 分钟看清大家在争什么、各自依据是什么。">
+<style>
+:root{
+  --bg:#f6f7f9; --bg-soft:#ffffff; --card:#ffffff; --ink:#171a20; --ink-2:#4a5160; --ink-3:#7c8494;
+  --line:#e6e8ee; --line-2:#eef0f4; --brand:#056de8; --brand-ink:#0556b8; --brand-soft:#eaf2ff;
+  --pro:#0f9d6e; --pro-soft:#e8f7f1; --con:#e1652a; --con-soft:#fdf0e8; --mid:#8a92a3; --mid-soft:#f0f2f6;
+  --warn:#b06b00; --warn-soft:#fff6e5;
+  --radius:16px; --radius-sm:10px;
+  --shadow:0 1px 2px rgba(23,26,32,.04), 0 8px 24px rgba(23,26,32,.06);
+  --shadow-hover:0 2px 4px rgba(23,26,32,.06), 0 14px 34px rgba(23,26,32,.10);
+  --wrap:1060px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1216; --bg-soft:#161a20; --card:#171b22; --ink:#e9ecf2; --ink-2:#b3bac6; --ink-3:#8b93a1;
+    --line:#252b34; --line-2:#1e242c; --brand:#5aa2ff; --brand-ink:#8bbcff; --brand-soft:#16243a;
+    --pro:#3cc79a; --pro-soft:#12291f; --con:#f08a52; --con-soft:#2b1d15; --mid:#98a0af; --mid-soft:#1d222a;
+    --warn:#e0a94a; --warn-soft:#2a2213;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    --shadow-hover:0 2px 4px rgba(0,0,0,.45), 0 14px 34px rgba(0,0,0,.45);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand); text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:100%; max-width:var(--wrap); margin:0 auto; padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(14px); border-bottom:1px solid var(--line-2)}
+.nav{display:flex; align-items:center; gap:18px; min-height:64px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px}
+.brand{display:flex; align-items:baseline; gap:8px; font-size:20px; font-weight:700; color:var(--ink); letter-spacing:.02em}
+.brand:hover{text-decoration:none}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--brand),#7aa8ff);display:inline-block;transform:translateY(-2px)}
+.brand small{font-size:11px; font-weight:500; color:var(--ink-3); letter-spacing:.14em; text-transform:uppercase}
+.search{display:flex; gap:8px; flex:1; min-width:260px}
+.search input{
+  flex:1; min-width:0; padding:11px 14px; font-size:15px; color:var(--ink);
+  background:var(--bg-soft); border:1px solid var(--line); border-radius:12px; outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.search input::placeholder{color:var(--ink-3)}
+.search input:focus{border-color:var(--brand); box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent)}
+.btn{
+  border:0; cursor:pointer; font:inherit; font-size:15px; font-weight:600;
+  padding:11px 18px; border-radius:12px; background:var(--brand); color:#fff; white-space:nowrap;
+  transition:background .15s, transform .06s;
+}
+.btn:hover{background:var(--brand-ink)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55; cursor:default; transform:none}
+.btn.ghost{background:var(--bg-soft); color:var(--ink-2); border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--bg); color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 0 8px}
+.hero h1{margin:0 0 10px; font-size:clamp(26px,4.4vw,38px); line-height:1.25; letter-spacing:-.01em}
+.hero h1 em{font-style:normal; background:linear-gradient(180deg,transparent 62%, color-mix(in srgb, var(--brand) 22%, transparent) 62%)}
+.hero p{margin:0; color:var(--ink-2); font-size:16px; max-width:60ch}
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px}
+.chip{
+  font:inherit; font-size:13px; color:var(--ink-2); background:var(--bg-soft); border:1px solid var(--line);
+  padding:7px 13px; border-radius:999px; cursor:pointer; transition:all .15s; text-align:left;
+}
+.chip:hover{border-color:var(--brand); color:var(--brand); background:var(--brand-soft)}
+
+/* ---------- sections ---------- */
+.section{margin:34px 0}
+.section-head{display:flex; align-items:baseline; gap:10px; margin-bottom:14px; flex-wrap:wrap}
+.section-head h2{margin:0; font-size:17px; letter-spacing:.01em}
+.section-head .hint{font-size:12.5px; color:var(--ink-3)}
+.card{background:var(--card); border:1px solid var(--line-2); border-radius:var(--radius); box-shadow:var(--shadow)}
+
+/* ---------- board ---------- */
+.board-list{display:grid; gap:10px}
+.board-row{
+  display:grid; grid-template-columns:52px 1fr auto; gap:14px; align-items:center;
+  padding:14px 16px; border-radius:var(--radius-sm); background:var(--card); border:1px solid var(--line-2);
+  box-shadow:var(--shadow); cursor:pointer; transition:box-shadow .16s, border-color .16s, transform .16s;
+}
+.board-row:hover{box-shadow:var(--shadow-hover); border-color:color-mix(in srgb, var(--brand) 34%, var(--line-2)); transform:translateY(-1px)}
+.score{display:flex; flex-direction:column; align-items:center; line-height:1.1}
+.score b{font-size:19px; font-variant-numeric:tabular-nums}
+.score span{font-size:10.5px; color:var(--ink-3); letter-spacing:.06em}
+.board-main{min-width:0}
+.board-title{font-weight:600; font-size:15.5px; margin-bottom:4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.board-crux{color:var(--ink-3); font-size:13px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.balance{min-width:104px}
+.bar{display:flex; height:7px; border-radius:99px; overflow:hidden; background:var(--mid-soft)}
+.bar i{display:block; height:100%}
+.bar .b-pro{background:var(--pro)} .bar .b-con{background:var(--con)} .bar .b-mid{background:var(--mid)}
+.balance .nums{display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink-3); margin-top:5px; font-variant-numeric:tabular-nums}
+
+/* ---------- hot list ---------- */
+.hot-list{display:grid; gap:2px; overflow:hidden}
+.hot-row{display:grid; grid-template-columns:32px 1fr; gap:12px; padding:13px 16px; cursor:pointer; transition:background .14s; align-items:start}
+.hot-row:hover{background:var(--bg)}
+.hot-row .rk{font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums; font-size:14px; padding-top:2px}
+.hot-row.top3 .rk{color:var(--con)}
+.hot-row .t{font-size:15px; font-weight:560}
+.hot-row .s{font-size:13px; color:var(--ink-3); margin-top:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+
+/* ---------- states ---------- */
+.state{padding:22px 18px; border-radius:var(--radius); border:1px dashed var(--line); background:var(--bg-soft); color:var(--ink-2); font-size:14.5px}
+.state.error{border-color:color-mix(in srgb, var(--con) 45%, var(--line)); background:var(--con-soft); color:var(--ink)}
+.state .st-title{display:flex; align-items:center; gap:8px; font-weight:650; color:var(--ink); margin-bottom:6px}
+.state .st-msg{color:var(--ink-2); word-break:break-word}
+.state .st-act{margin-top:12px; display:flex; gap:8px; flex-wrap:wrap}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line); border-top-color:var(--brand); display:inline-block; animation:spin .8s linear infinite; flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.elapsed{font-size:12.5px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.skel{display:grid; gap:10px}
+.skel i{display:block; height:58px; border-radius:var(--radius-sm); background:linear-gradient(90deg,var(--line-2) 25%, var(--bg) 37%, var(--line-2) 63%); background-size:400% 100%; animation:shimmer 1.5s ease-in-out infinite}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+
+/* ---------- topic view ---------- */
+.back{display:inline-flex; align-items:center; gap:6px; margin:22px 0 14px; font-size:14px; color:var(--ink-2); cursor:pointer; background:none; border:0; font-family:inherit; padding:0}
+.back:hover{color:var(--brand)}
+.topic-head h1{margin:0 0 10px; font-size:clamp(22px,3.4vw,30px); line-height:1.32; letter-spacing:-.01em}
+.meta{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--ink-3); font-size:13px}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:12.5px; font-weight:600}
+.pill.pro{background:var(--pro-soft); color:var(--pro)} .pill.con{background:var(--con-soft); color:var(--con)} .pill.mid{background:var(--mid-soft); color:var(--mid)}
+.pill.plain{background:var(--bg-soft); color:var(--ink-2); border:1px solid var(--line)}
+
+/* consensus banner */
+.consensus{
+  display:flex; gap:14px; align-items:flex-start; margin:18px 0 0; padding:16px 18px;
+  border-radius:var(--radius); border:1px solid color-mix(in srgb, var(--pro) 34%, var(--line));
+  background:var(--pro-soft); color:var(--ink);
+}
+.consensus .ic{width:26px;height:26px;border-radius:50%; background:var(--pro); color:#fff; display:grid; place-items:center; font-size:14px; flex:none; margin-top:1px}
+.consensus b{display:block; font-size:15px; margin-bottom:2px}
+.consensus p{margin:0; font-size:13.5px; color:var(--ink-2)}
+
+/* spectrum card */
+.spec{margin:18px 0 0; padding:18px}
+.spec-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:10px}
+.spec-top h3{margin:0; font-size:14px; color:var(--ink-2); font-weight:600; letter-spacing:.01em}
+.spec-bar{display:flex; height:12px; border-radius:99px; overflow:hidden; background:var(--mid-soft); gap:2px}
+.spec-bar i{display:block; height:100%; transition:width .5s ease}
+.spec-legend{display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; font-size:13px; color:var(--ink-2)}
+.spec-legend span{display:inline-flex; align-items:center; gap:6px}
+.spec-legend i{width:8px;height:8px;border-radius:2px; display:inline-block}
+.crux{margin-top:14px; padding-top:14px; border-top:1px solid var(--line-2); font-size:14px; color:var(--ink)}
+.crux b{color:var(--ink-3); font-weight:600; margin-right:6px}
+
+/* two sides */
+.sides{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px}
+.sides.stacked{grid-template-columns:1fr}
+.side{padding:18px; display:flex; flex-direction:column; gap:10px}
+.side h3{margin:0; font-size:14px; font-weight:700; display:flex; align-items:center; gap:8px}
+.side.pro h3{color:var(--pro)} .side.con h3{color:var(--con)}
+.side .dotc{width:8px;height:8px;border-radius:50%;flex:none}
+.side.pro .dotc{background:var(--pro)} .side.con .dotc{background:var(--con)}
+.points{margin:0; padding:0; list-style:none; display:grid; gap:10px}
+.points li{position:relative; padding-left:16px; font-size:14.5px; color:var(--ink-2)}
+.points li::before{content:""; position:absolute; left:0; top:.62em; width:6px;height:6px;border-radius:50%; background:var(--line)}
+.side.pro .points li::before{background:color-mix(in srgb, var(--pro) 45%, transparent)}
+.side.con .points li::before{background:color-mix(in srgb, var(--con) 45%, transparent)}
+.para{margin:0; font-size:14.5px; color:var(--ink-2)}
+.ref{font-size:12.5px; color:var(--brand); background:var(--brand-soft); border-radius:6px; padding:1px 6px; margin:0 2px; cursor:pointer; white-space:nowrap}
+.side-empty{font-size:13.5px; color:var(--ink-3)}
+
+/* sources */
+.src-list{display:grid; gap:10px}
+.src{display:grid; grid-template-columns:1fr auto; gap:10px; padding:15px 16px; border-radius:var(--radius-sm); background:var(--card); border:1px solid var(--line-2); box-shadow:var(--shadow)}
+.src .st{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px}
+.src .st .n{font-size:12px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.src h4{margin:0 0 6px; font-size:15px; font-weight:600; line-height:1.45}
+.src h4 a{color:var(--ink)} .src h4 a:hover{color:var(--brand); text-decoration:none}
+.src .snip{margin:0; font-size:13.5px; color:var(--ink-2); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.src .who{font-size:12.5px; color:var(--ink-3); white-space:nowrap; text-align:right; padding-top:2px}
+.ext{display:grid; gap:8px}
+.ext a{display:block; padding:11px 14px; border-radius:var(--radius-sm); background:var(--bg-soft); border:1px solid var(--line-2); color:var(--ink-2); font-size:14px}
+.ext a:hover{border-color:var(--brand); color:var(--brand); text-decoration:none}
+.ext a span{color:var(--ink-3); font-size:12.5px; display:block; margin-top:2px}
+
+.foot{margin:56px 0 40px; color:var(--ink-3); font-size:12.5px; line-height:1.8}
+.foot a{color:var(--ink-2)}
+
+@media (max-width:760px){
+  .wrap{padding:0 14px}
+  .hero{padding:26px 0 4px}
+  .nav{gap:10px; min-height:0}
+  .search{order:3; flex-basis:100%; min-width:0}
+  .board-row{grid-template-columns:44px 1fr; gap:10px}
+  .balance{grid-column:1 / -1; min-width:0; margin-top:6px}
+  .sides{grid-template-columns:1fr}
+  .src{grid-template-columns:1fr}
+  .src .who{text-align:left}
+  .section{margin:26px 0}
+  .spec, .side{padding:15px}
+}
+@media (hover:none){ .board-row:hover{transform:none} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#" id="brandLink"><span class="dot"></span>观澜 <small>Guanlan</small></a>
+    <form class="search" id="searchForm" role="search">
+      <label class="sr" for="q">搜索话题</label>
+      <input id="q" name="q" type="search" autocomplete="off" placeholder="输入任何问题，例如：如何看待 AI 取代程序员" maxlength="120">
+      <button class="btn" type="submit" id="searchBtn">生成对照</button>
+    </form>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section id="homeView" aria-live="polite">
+    <div class="hero">
+      <h1>一个热榜话题，<em>拆成正反两方</em></h1>
+      <p>知乎热榜点进去是几十上百条混在一起的回答。观澜把它们分成支持、反对、中立，各自总结论点和依据，再指出真正的分歧点——3 分钟看清大家在争什么。</p>
+      <div class="chips" id="demoChips"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>今日争议榜</h2>
+        <span class="hint">热榜里两派最均衡的 6 个话题，按争议指数排序</span>
+      </div>
+      <div id="boardBox"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>知乎热榜</h2>
+        <span class="hint">点任意一条直接生成观点对照</span>
+      </div>
+      <div id="hotBox" class="card"></div>
+    </div>
+  </section>
+
+  <section id="topicView" hidden aria-live="polite"></section>
+</main>
+
+<footer class="wrap foot" id="foot"></footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return MAP[c]; }); }
+  function fmtNum(n) { n = Number(n) || 0; return n >= 10000 ? (n / 10000).toFixed(1) + "万" : String(n); }
+
+  var DEMO = [
+    "如何看待AI取代程序员",
+    "如何看待马斯克离开深圳，突访上海？",
+    "酒店的浴室为什么大多是透明的？"
+  ];
+  var STANCE_ORDER = ["支持", "反对", "中立"];
+  var STANCE_CLASS = { "支持": "pro", "反对": "con", "中立": "mid" };
+
+  // ---------- 网络 ----------
+  function fetchJSON(url, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = ac ? setTimeout(function () { ac.abort(); }, timeoutMs || 120000) : null;
+      fetch(url, ac ? { signal: ac.signal } : undefined).then(function (res) {
+        return res.text().then(function (text) {
+          var data = null;
+          try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+          if (!res.ok) {
+            var msg = (data && (data.error || data.Message)) || ("HTTP " + res.status);
+            throw new Error(msg);
+          }
+          if (data === null) throw new Error("返回内容不是合法 JSON");
+          resolve(data);
+        });
+      }).then(function (v) { if (timer) clearTimeout(timer); resolve(v); },
+              function (e) { if (timer) clearTimeout(timer); reject(e); });
+    });
+  }
+
+  // ---------- 通用状态块 ----------
+  function loadingHtml(title, detail, extra) {
+    return '<div class="state loading"><div class="st-title"><span class="spin"></span>' + esc(title) +
+      '</div><div class="st-msg">' + esc(detail || "") + '</div>' +
+      (extra || "") + '</div>';
+  }
+  function errorHtml(title, msg, retryKey) {
+    return '<div class="state error"><div class="st-title">⚠︎ ' + esc(title) + '</div>' +
+      '<div class="st-msg">' + esc(msg || "未知错误") + '</div>' +
+      '<div class="st-act">' +
+      (retryKey ? '<button class="btn ghost" data-retry="' + esc(retryKey) + '">重试</button>' : "") +
+      '<button class="btn ghost" data-retry="home">刷新首页</button></div></div>';
+  }
+  function emptyHtml(title, msg) {
+    return '<div class="state"><div class="st-title">◍ ' + esc(title) + '</div><div class="st-msg">' + esc(msg || "") + '</div></div>';
+  }
+
+  // 计时器：把等待时长显示出来，避免用户以为页面卡死
+  function startClock(node, prefix) {
+    var t0 = Date.now();
+    var id = setInterval(function () {
+      if (!node.isConnected) { clearInterval(id); return; }
+      var el = node.querySelector(".elapsed");
+      if (el) el.textContent = (prefix || "已等待") + " " + Math.round((Date.now() - t0) / 1000) + " 秒";
+    }, 1000);
+    return function () { clearInterval(id); };
+  }
+
+  // ---------- 首页 ----------
+  var boardState = { loaded: false };
+  function renderDemoChips() {
+    $("demoChips").innerHTML =
+      '<span class="hint" style="font-size:13px;color:var(--ink-3);align-self:center">试试：</span>' +
+      DEMO.map(function (q) {
+        return '<button class="chip" data-topic="' + esc(q) + '">' + esc(q) + '</button>';
+      }).join("");
+  }
+
+  function loadBoard(force) {
+    var box = $("boardBox");
+    if (boardState.loaded && !force) return;
+    box.innerHTML = loadingHtml("正在构建今日争议榜", "首次构建要约 1–2 分钟（逐个话题分立场），之后 6 小时内直接读缓存。",
+      '<div class="elapsed">已等待 0 秒</div>');
+    var stop = startClock(box);
+    fetchJSON("/api/board", 240000).then(function (data) {
+      stop();
+      var rows = (data && data.rows) || [];
+      if (!rows.length) {
+        box.innerHTML = emptyHtml("今天还没有算出争议话题", "热榜里的内容暂时都没能分成两派，稍后刷新试试，或直接在上面输入问题。");
+        boardState.loaded = true;
+        return;
+      }
+      box.innerHTML = '<div class="board-list">' + rows.map(function (r) {
+        var c = r.counts || {};
+        var p = c["支持"] || 0, n = c["反对"] || 0, m = c["中立"] || 0;
+        var total = p + n + m || 1;
+        var score = Number(r.score) || 0;
+        return '<div class="board-row" data-topic="' + esc(r.title) + '">' +
+          '<div class="score"><b>' + score + '</b><span>争议</span></div>' +
+          '<div class="board-main"><div class="board-title">' + esc(r.title) + '</div>' +
+          '<div class="board-crux">' + esc(r.crux || "两派在核心结论上分歧明显") + '</div></div>' +
+          '<div class="balance"><div class="bar">' +
+          '<i class="b-pro" style="width:' + (100 * p / total).toFixed(1) + '%"></i>' +
+          '<i class="b-con" style="width:' + (100 * n / total).toFixed(1) + '%"></i>' +
+          '<i class="b-mid" style="width:' + (100 * m / total).toFixed(1) + '%"></i></div>' +
+          '<div class="nums"><span>支持 ' + p + '</span><span>反对 ' + n + '</span><span>中立 ' + m + '</span></div></div>' +
+          '</div>';
+      }).join("") + '</div>';
+      boardState.loaded = true;
+    }).catch(function (e) {
+      stop();
+      box.innerHTML = errorHtml("争议榜没拿到", e.message, "board");
+    });
+  }
+
+  function loadHot(force) {
+    var box = $("hotBox");
+    box.innerHTML = loadingHtml("正在拉取知乎热榜", "来自官方 CLI 的实时热榜，通常几秒内返回。",
+      '<div class="elapsed">已等待 0 秒</div>');
+    var stop = startClock(box);
+    fetchJSON("/api/hot", 90000).then(function (data) {
+      stop();
+      var items = (data && data.Data && data.Data.Items) || [];
+      if (!items.length) {
+        box.innerHTML = emptyHtml("热榜里暂时没有内容", "官方接口这一刻返回了空列表，过几分钟再来刷新。");
+        return;
+      }
+      box.innerHTML = '<div class="hot-list">' + items.slice(0, 30).map(function (it, i) {
+        var title = it.Title || "";
+        return '<div class="hot-row' + (i < 3 ? " top3" : "") + '" data-topic="' + esc(title) + '">' +
+          '<div class="rk">' + (i + 1) + '</div><div>' +
+          '<div class="t">' + esc(title) + '</div>' +
+          (it.Summary ? '<div class="s">' + esc(it.Summary) + '</div>' : "") +
+          '</div></div>';
+      }).join("") + '</div>';
+    }).catch(function (e) {
+      stop();
+      box.innerHTML = errorHtml("热榜没拿到", e.message + "（知乎开放能力可能限流或临时不可用）", "hot");
+    });
+  }
+
+  // ---------- 直答文本提取（与后端 answerTextRaw 等价，前端只做展示） ----------
+  function answerText(a, depth) {
+    depth = depth || 0;
+    if (!a || depth > 4) return "";
+    if (typeof a === "string") return a;
+    if (Array.isArray(a.choices) && a.choices[0]) {
+      var m = a.choices[0].message || a.choices[0];
+      return m.content || m.reasoning_content || "";
+    }
+    if (a.Data !== undefined && a.Data !== null) return answerText(a.Data, depth + 1);
+    if (a.data !== undefined && a.data !== null) return answerText(a.data, depth + 1);
+    if (a.content) return String(a.content);
+    return "";
+  }
+
+  // 把一段总结拆成「编号论点」和普通段落，并把“出自回答 N”变成可点的来源跳转
+  function textBlocks(text) {
+    var raw = String(text || "").replace(/\r/g, "").replace(/\*\*/g, "").trim();
+    if (!raw) return null;
+    var lines = raw.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+    var points = [], paras = [];
+    lines.forEach(function (line) {
+      var m = line.match(/^(?:第)?(?:[0-9]{1,2}|[一二三四五六七八九十]{1,3})\s*[.、．)：:]\s*(.+)$/)
+        || line.match(/^[-*•·]\s*(.+)$/);
+      if (m) points.push(m[1]);
+      else paras.push(line);
+    });
+    return { points: points, paras: paras, raw: raw };
+  }
+  function citeHtml(text) {
+    var s = esc(text);
+    s = s.replace(/出自回答\s*(\d{1,2})/g, '出自回答 <a class="ref" data-src="$1">$1</a>');
+    s = s.replace(/【回答\s*(\d{1,2})】/g, '<a class="ref" data-src="$1">回答 $1</a>');
+    return s;
+  }
+  function sideBody(answer) {
+    if (answer && answer.error) {
+      return '<div class="side-empty">这一侧这次没生成出来（' + esc(String(answer.error).slice(0, 80)) + '）。点上方重试，或隔几分钟再打开。</div>';
+    }
+    var text = answerText(answer);
+    var blocks = textBlocks(text);
+    if (!blocks) return '<div class="side-empty">材料里没找到这一侧的明确论据。</div>';
+    var out = "";
+    if (blocks.points.length) {
+      out += '<ul class="points">' + blocks.points.map(function (p) { return "<li>" + citeHtml(p) + "</li>"; }).join("") + "</ul>";
+    }
+    var rest = blocks.paras.join("\n").trim();
+    if (rest) out += '<p class="para">' + citeHtml(rest) + '</p>';
+    return out;
+  }
+
+  // ---------- 共识型话题判定 ----------
+  // 规则（任务书口径）：一派为 0 且中立占多数，或争议指数 < 20。
+  function consensusOf(spec) {
+    if (!spec || !spec.counts) return null;
+    var p = spec.counts["支持"] || 0, c = spec.counts["反对"] || 0, m = spec.counts["中立"] || 0;
+    var total = p + c + m;
+    if (!total) return null;
+    var score = typeof spec.score === "number" ? spec.score : null;
+    var neutralMajority = m > 0 && m > p && m > c && m * 2 >= total;
+    var oneSideZero = p === 0 || c === 0;
+    if ((oneSideZero && neutralMajority) || (score !== null && score < 20)) return { counts: spec.counts, score: score, p: p, c: c, m: m };
+    return null;
+  }
+
+  // ---------- 话题页 ----------
+  var topicState = { q: "", cancel: null };
+
+  function renderTopicShell(q) {
+    $("homeView").hidden = true;
+    var view = $("topicView");
+    view.hidden = false;
+    view.innerHTML =
+      '<button class="back" data-back="1">← 返回首页</button>' +
+      '<div class="topic-head"><h1>' + esc(q) + '</h1>' +
+      '<div class="meta" id="topicMeta"></div></div>' +
+      '<div id="topicBody"></div>';
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  var STAGES = [
+    [0, "正在检索知乎回答与全网资料…", "官方 CLI 同时跑「知乎搜索 10 条」和「全网搜索 5 条」。"],
+    [12, "直答模型正在分别总结正反两方…", "两次 thinking 直答，各只总结一侧的论点和依据。"],
+    [40, "正在标注每条回答的立场…", "一次 fast 直答给 10 条回答分 支持 / 反对 / 中立。"],
+    [80, "还在生成，快好了…", "材料多的时候会慢一些，最多约两分钟。"]
+  ];
+  function topicLoadingHtml(stageIdx) {
+    var s = STAGES[stageIdx] || STAGES[STAGES.length - 1];
+    return loadingHtml(s[1], s[2], '<div class="elapsed">已等待 0 秒</div>');
+  }
+
+  function loadTopic(q, force) {
+    var body = $("topicBody");
+    if (!body) return;
+    if (topicState.cancel) { try { topicState.cancel(); } catch (e) {} }
+    var stage = 0;
+    body.innerHTML = topicLoadingHtml(0) +
+      '<div style="height:14px"></div>' +
+      '<div class="skel"><i></i><i></i><i></i></div>';
+    var stop = startClock(body);
+    var t0 = Date.now();
+    var stageTimer = setInterval(function () {
+      var sec = (Date.now() - t0) / 1000;
+      var next = 0;
+      for (var i = 0; i < STAGES.length; i++) if (sec >= STAGES[i][0]) next = i;
+      if (next !== stage && body.isConnected) {
+        stage = next;
+        var box = body.querySelector(".state.loading");
+        if (box) {
+          var s = STAGES[next];
+          box.querySelector(".st-title").innerHTML = '<span class="spin"></span>' + esc(s[1]);
+          box.querySelector(".st-msg").textContent = s[2];
+        }
+      }
+    }, 1000);
+
+    var url = "/api/topic?q=" + encodeURIComponent(q) + (force ? "&t=" + Date.now() : "");
+    fetchJSON(url, 220000).then(function (data) {
+      clearInterval(stageTimer); stop();
+      renderTopic(q, data);
+    }).catch(function (e) {
+      clearInterval(stageTimer); stop();
+      body.innerHTML = errorHtml("这个话题没生成出来", e.message + "（可能是搜索或直答额度用尽、上游限流，稍后再试一次）", "topic");
+    });
+  }
+
+  function renderTopic(q, data) {
+    var body = $("topicBody");
+    var items = (data && data.items) || [];
+    var globalItems = (data && data.globalItems) || [];
+    var spec = (data && data.spectrum) || null;
+    var meta = $("topicMeta");
+
+    if (!items.length && !answerText(data && data.pro) && !answerText(data && data.con)) {
+      body.innerHTML = emptyHtml("这个话题暂时没有可用内容", "知乎搜索没有返回回答，可能是话题太新或关键词太窄。换个说法再试，或从热榜里挑一条。");
+      return;
+    }
+
+    var metaBits = ['<span class="pill plain">知乎回答 ' + items.length + ' 条</span>'];
+    if (globalItems.length) metaBits.push('<span class="pill plain">全网资料 ' + globalItems.length + ' 条</span>');
+    if (spec && typeof spec.score === "number") metaBits.push('<span class="pill plain">争议指数 ' + esc(spec.score) + '</span>');
+    if (meta) meta.innerHTML = metaBits.join("");
+
+    var consensus = consensusOf(spec);
+    var html = "";
+
+    // 1) 共识型话题横条（顶部）
+    if (consensus) {
+      html += '<div class="consensus"><div class="ic">✓</div><div>' +
+        '<b>共识型话题</b>' +
+        '<p>本话题各方基本一致，分歧有限。下面的总结按「支持 / 反对 / 中立」的顺序平铺，不做正反两栏的对照；' +
+        '想看真正吵起来的话题，可以回到首页的今日争议榜。</p></div></div>';
+    }
+
+    // 2) 立场光谱
+    if (spec && spec.counts) {
+      var c = spec.counts;
+      var p = c["支持"] || 0, n = c["反对"] || 0, m = c["中立"] || 0;
+      var total = p + n + m || 1;
+      html += '<div class="card spec">' +
+        '<div class="spec-top"><h3>立场光谱</h3>' +
+        (typeof spec.score === "number" ? '<span class="pill plain">争议指数 ' + esc(spec.score) + ' / 100</span>' : "") +
+        '</div>' +
+        '<div class="spec-bar">' +
+        '<i class="b-pro" style="background:var(--pro);width:' + (100 * p / total).toFixed(1) + '%"></i>' +
+        '<i class="b-con" style="background:var(--con);width:' + (100 * n / total).toFixed(1) + '%"></i>' +
+        '<i class="b-mid" style="background:var(--mid);width:' + (100 * m / total).toFixed(1) + '%"></i>' +
+        '</div>' +
+        '<div class="spec-legend">' +
+        '<span><i style="background:var(--pro)"></i>支持 ' + p + '</span>' +
+        '<span><i style="background:var(--con)"></i>反对 ' + n + '</span>' +
+        '<span><i style="background:var(--mid)"></i>中立 ' + m + '</span>' +
+        '</div>' +
+        (spec.crux ? '<div class="crux"><b>核心分歧</b>' + citeHtml(spec.crux) + '</div>' : "") +
+        '</div>';
+    }
+
+    // 3) 正反两方总结（共识型话题改为平铺单栏）
+    var proEmpty = !answerText(data && data.pro) && !(data && data.pro && data.pro.error);
+    var conEmpty = !answerText(data && data.con) && !(data && data.con && data.con.error);
+    html += '<div class="sides' + (consensus ? " stacked" : "") + '">' +
+      '<div class="side pro card"><h3><span class="dotc"></span>支持命题的一方</h3>' +
+      (proEmpty ? '<div class="side-empty">材料里没有支持方明确论据。</div>' : sideBody(data && data.pro)) + '</div>' +
+      '<div class="side con card"><h3><span class="dotc"></span>反对命题的一方</h3>' +
+      (conEmpty ? '<div class="side-empty">材料里没有反对方明确论据。</div>' : sideBody(data && data.con)) + '</div>' +
+      '</div>';
+
+    // 4) 来源
+    if (items.length) {
+      var stanceMap = {};
+      if (spec && Array.isArray(spec.items)) {
+        spec.items.forEach(function (it) { if (it && it.n) stanceMap[it.n] = it; });
+      }
+      html += '<div class="section"><div class="section-head"><h2>知乎回答来源</h2>' +
+        '<span class="hint">点标题看原文；带立场标记的是模型对这条回答的判断</span></div>' +
+        '<div class="src-list">' + items.map(function (it, i) {
+          var idx = i + 1;
+          var st = stanceMap[idx];
+          var stancePill = st && STANCE_CLASS[st.stance]
+            ? '<span class="pill ' + STANCE_CLASS[st.stance] + '" title="' + esc(st.reason || "") + '">' + esc(st.stance) + '</span>'
+            : "";
+          var snip = String(it.ContentText || it.Summary || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+          return '<div class="src" id="src-' + idx + '">' +
+            '<div><div class="st"><span class="n">回答 ' + idx + '</span>' + stancePill + '</div>' +
+            '<h4><a href="' + esc(it.Url || "#") + '" target="_blank" rel="noopener noreferrer">' +
+            esc(it.Title || ("回答 " + idx)) + '</a></h4>' +
+            (snip ? '<p class="snip">' + esc(snip.slice(0, 220)) + '</p>' : "") + '</div>' +
+            '<div class="who">' + esc(it.AuthorName || "知乎用户") + '<br>赞同 ' + fmtNum(it.VoteUpCount) + '</div>' +
+            '</div>';
+        }).join("") + '</div></div>';
+    }
+
+    // 5) 全网资料
+    if (globalItems.length) {
+      html += '<div class="section"><div class="section-head"><h2>全网参考</h2>' +
+        '<span class="hint">知乎之外的相关资料，用于交叉核对</span></div><div class="ext">' +
+        globalItems.map(function (g) {
+          var sum = String(g.Summary || g.ContentText || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+          return '<a href="' + esc(g.Url || "#") + '" target="_blank" rel="noopener noreferrer">' +
+            esc(g.Title || g.Url || "参考资料") +
+            (sum ? '<span>' + esc(sum.slice(0, 110)) + '</span>' : "") + '</a>';
+        }).join("") + '</div></div>';
+    }
+
+    // 6) 底部操作
+    html += '<div class="section" style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button class="btn ghost" data-retry="topic">重新生成这个话题</button>' +
+      '<button class="btn ghost" data-back="1">回首页看别的</button></div>';
+
+    body.innerHTML = html;
+  }
+
+  // ---------- 路由 ----------
+  function currentQuery() {
+    var h = location.hash || "";
+    var m = h.match(/^#\/t\?q=([^&]+)/);
+    if (!m) return "";
+    try { return decodeURIComponent(m[1]); } catch (e) { return ""; }
+  }
+  function goTopic(q) {
+    q = String(q || "").replace(/^\s+|\s+$/g, "");
+    if (!q) return;
+    var next = "#/t?q=" + encodeURIComponent(q);
+    if (location.hash === next) { route(); return; }
+    location.hash = next;
+  }
+  function goHome() {
+    if (location.hash) location.hash = "";
+    else route();
+  }
+  function route() {
+    var q = currentQuery();
+    if (q) {
+      topicState.q = q;
+      var input = $("q"); if (input) input.value = q;
+      renderTopicShell(q);
+      loadTopic(q);
+    } else {
+      var tv = $("topicView");
+      tv.hidden = true; tv.innerHTML = "";
+      $("homeView").hidden = false;
+      loadBoard(false);
+      loadHot(false);
+    }
+  }
+
+  // ---------- 事件 ----------
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var ref = t.closest ? t.closest(".ref[data-src]") : null;
+    if (ref) {
+      ev.preventDefault();
+      var node = document.getElementById("src-" + ref.getAttribute("data-src"));
+      if (node) {
+        node.scrollIntoView({ block: "center", behavior: "smooth" });
+        node.style.transition = "box-shadow .3s";
+        node.style.boxShadow = "0 0 0 2px var(--brand)";
+        setTimeout(function () { node.style.boxShadow = ""; }, 1200);
+      }
+      return;
+    }
+    var back = t.closest ? t.closest("[data-back]") : null;
+    if (back) { ev.preventDefault(); goHome(); return; }
+    var retry = t.closest ? t.closest("[data-retry]") : null;
+    if (retry) {
+      ev.preventDefault();
+      var key = retry.getAttribute("data-retry");
+      if (key === "board") loadBoard(true);
+      else if (key === "hot") loadHot(true);
+      else if (key === "topic") loadTopic(topicState.q, true);
+      else if (key === "home") { boardState.loaded = false; loadBoard(true); loadHot(true); }
+      return;
+    }
+    var topicEl = t.closest ? t.closest("[data-topic]") : null;
+    if (topicEl) { ev.preventDefault(); goTopic(topicEl.getAttribute("data-topic")); return; }
+  });
+
+  $("searchForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = $("q").value.trim();
+    if (!v) { $("q").focus(); return; }
+    goTopic(v);
+  });
+  $("brandLink").addEventListener("click", function (ev) { ev.preventDefault(); goHome(); });
+  window.addEventListener("hashchange", route);
+
+  $("foot").innerHTML = '观澜 · 知乎黑客松 S3 参赛作品。数据来自知乎官方开放能力（热榜 / 搜索 / 直答），' +
+    '经官方 zhihu-cli 调用；观点分组由直答模型生成，可能有偏差，请以原文链接为准。';
+
+  renderDemoChips();
+  route();
+})();
+</script>
+</body>
+</html>
