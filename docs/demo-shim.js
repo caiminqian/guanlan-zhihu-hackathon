@@ -1,5 +1,5 @@
 // Guanlan static demo shim: maps the live API paths to snapshot JSON files.
-// Generated 2026-12-07T00:19:05.806Z; 6 preset topics.
+// Generated 2026-12-07T00:19:05.806Z; 7 preset topics.
 window.GUANLAN_DEMO_FILES = {
   "巩俐 20 年前曾称电视剧制作比较粗糙，如今却官宣主演个人首部剧集，是什么促使她改变选择？": "t01.json",
   "「天使女孩」蓝妮妮账号停更数月，家人称孩子大了不愿被拍，但没收入焦虑孩子未来，这种困境有啥办法解决吗？": "t02.json",
@@ -7,6 +7,7 @@ window.GUANLAN_DEMO_FILES = {
   "如何评价大型运投无人机「长鹰-8」？应用上有哪些想象空间？": "t04.json",
   "如何看待AI取代程序员": "t05.json",
   "酒店的浴室为什么大多是透明的？": "t06.json"
+  "美航逼华人女子从头等舱降舱给白人让座，事后仅额外补偿300美元旅行抵用金，这合理吗？当事人该如何维权？": "t07.json",
 };
 window.GUANLAN_DEMO_AT = "2026-12-07T00:19:05.806Z";
 (function () {
