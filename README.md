@@ -6,7 +6,7 @@
 
 ## 在线演示
 
-- 演示站（静态快照版，数据为 2026-12-05 经知乎官方 CLI 实时生成）：https://caiminqian.github.io/guanlan-zhihu-hackathon/
+- 演示站（静态快照版，数据为 2026-12-07 经知乎官方 CLI 实时生成）：https://caiminqian.github.io/guanlan-zhihu-hackathon/
 - 产品说明计划书：[docs/PLAN-BOOK.md](docs/PLAN-BOOK.md)
 
 ## 跑起来
