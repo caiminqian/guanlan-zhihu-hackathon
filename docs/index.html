@@ -225,7 +225,7 @@ a:hover{text-decoration:underline}
       <h1>一个热榜话题，<em>拆成正反两方</em></h1>
       <p>知乎热榜点进去是几十上百条混在一起的回答。观澜把它们分成支持、反对、中立，各自总结论点和依据，再指出真正的分歧点——3 分钟看清大家在争什么。</p>
       <div class="chips" id="demoChips"></div>
-      <p class="hint" style="margin-top:10px">演示版：页面里的话题对照为 2026-12-05 经知乎官方 CLI 实时生成的真实数据快照；完整版可对任意话题现场生成。</p>
+      <p class="hint" style="margin-top:10px">演示版：页面里的话题对照为 2026-12-07 经知乎官方 CLI 实时生成的真实数据快照；完整版可对任意话题现场生成。</p>
     </div>
 
     <div class="section">
@@ -261,15 +261,12 @@ a:hover{text-decoration:underline}
   function fmtNum(n) { n = Number(n) || 0; return n >= 10000 ? (n / 10000).toFixed(1) + "万" : String(n); }
 
   var DEMO = [
-    "怎样看待腾讯向员工致歉，取消对外部模型额度比例限制，承认前期调研不充分？",
-    "如何看待『中国光学工程学会』用「修仙」讲解物理爆火后，官方却突然叫停该项目？",
-    "DeepSeek 明确高危领域达标模型无充足安全缓冲证据将停止开源，落地难点有哪些？",
-    "如何评价“全面实行中小学生每天一节体育课”？",
-    "如何看待马斯克离开深圳，突访上海？",
+    "巩俐 20 年前曾称电视剧制作比较粗糙，如今却官宣主演个人首部剧集，是什么促使她改变选择？",
+    "「天使女孩」蓝妮妮账号停更数月，家人称孩子大了不愿被拍，但没收入焦虑孩子未来，这种困境有啥办法解决吗？",
+    "网友拆快递手脚脸被玻璃纤维扎伤，商家赔600元，合理吗？暴露了背后哪些问题？被玻璃纤维扎伤后应怎么办？",
+    "如何评价大型运投无人机「长鹰-8」？应用上有哪些想象空间？",
     "如何看待AI取代程序员",
-    "酒店的浴室为什么大多是透明的？",
-    "VOGUE 编辑搭优衣库被网友嘲精致土，时尚编辑为什么也会被嘲土？你觉得这样搭好看吗？",
-    "如何评价《一人之下》最新话：黑管儿就是张楚岚的爹？"
+    "酒店的浴室为什么大多是透明的？"
   ];
   var STANCE_ORDER = ["支持", "反对", "中立"];
   var STANCE_CLASS = { "支持": "pro", "反对": "con", "中立": "mid" };
@@ -524,7 +521,7 @@ a:hover{text-decoration:underline}
 
   function demoMissingHtml(q) {
     return '<div class="state"><div class="st-title">演示版未收录这个话题</div>' +
-      '<div class="st-msg">这是静态演示版，收录了 ' + DEMO.length + ' 个话题的完整对照，全部是 2026-12-05 经知乎官方 CLI 实时生成的真实数据。' +
+      '<div class="st-msg">这是静态演示版，收录了 ' + DEMO.length + ' 个话题的完整对照，全部是 2026-12-07 经知乎官方 CLI 实时生成的真实数据。' +
       '完整版可以对任意话题现场生成对照。下面这些话题可以直接看：</div>' +
       '<div class="chips" style="margin-top:12px">' +
       DEMO.map(function (t) { return '<button class="chip" data-topic="' + esc(t) + '">' + esc(t) + '</button>'; }).join("") +
